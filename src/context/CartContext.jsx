@@ -1,4 +1,5 @@
 import { createContext, useEffect, useMemo, useState } from 'react';
+import { ToastContainer, toast, Zoom } from "react-toastify";
 
 export const CartContext = createContext();
 
@@ -40,6 +41,17 @@ export const CartProvider = ({ children }) => {
     }, []);
 
     const addToCart = (product) => {
+        toast.success("Item added to cart!", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+            transition: Zoom,
+        });
         setCart((prevCart) => {
             const existingItem = prevCart.find((item) => item.id === product.id);
             if (existingItem) {
@@ -55,6 +67,17 @@ export const CartProvider = ({ children }) => {
     };
 
     const removeFromCart = (productId, removeAll = false) => {
+        toast.error("Item removed from the cart!", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+            transition: Zoom,
+        });
         setCart((prevCart) => {
             const existingItem = prevCart.find((item) => item.id === productId);
 
