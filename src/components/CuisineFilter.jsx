@@ -1,14 +1,18 @@
 import React, { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 
-const CuisineFilter = ({selectedCuisines, setSelectedCuisines}) => {
+const CuisineFilter = ({ selectedCuisines, setSelectedCuisines }) => {
 
     // GET PRODUCTS FROM GLOBAL CONTEXT
     const { initialProducts } = useContext(CartContext);
 
     // EXTRACT UNIQUE CUISINES FROM PRODUCTS
     const cuisines = [
-        ...new Set(initialProducts.flatMap((item) => item.cuisine)),
+        ...new Set(
+            initialProducts
+                .flatMap(item => item.cuisine)
+                .filter(cuisine => cuisine !== "Pakistani")
+        )
     ];
 
     // HANDLE CHECKBOX CHANGE

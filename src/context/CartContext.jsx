@@ -77,6 +77,12 @@ export const CartProvider = ({ children }) => {
         localStorage.removeItem("cart");
     };
 
+    // Number of different items in cart (ignores quantity)
+    const cartItemsCount = useMemo(
+        () => cart.length,
+        [cart]
+    );
+
     const cartCount = useMemo(
         () => cart.reduce((total, item) => total + item.quantity, 0),
         [cart],
@@ -92,7 +98,7 @@ export const CartProvider = ({ children }) => {
     const estimatedTotal = cartTotal + deliveryCharge;
 
     return (
-        <CartContext.Provider value={{ initialProducts, addToCart, removeFromCart, clearCart, cartCount, cartTotal, cart, deliveryCharge, estimatedTotal }}>
+        <CartContext.Provider value={{ initialProducts, addToCart, removeFromCart, clearCart, cartItemsCount, cartCount, cartTotal, cart, deliveryCharge, estimatedTotal }}>
             {children}
         </CartContext.Provider>
     )
